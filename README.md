@@ -34,11 +34,11 @@ Commands run from the repository root. Lines marked for a particular operating s
 
 ## Example workflow
 
-Plant Read and Walk. Check in Read twice today: it should count once. Undo today, check in again, and reopen the app to verify persistence. Selecting a habit highlights its illustrated plant when among the first ten.
+Plant Read and Walk. Check in Read today and verify the button is disabled after the first check-in. Undo today, check in again, and reopen the app to verify persistence. Selecting a habit opens its garden bed and highlights its plant. Use Previous bed and Next bed to browse more than ten plants.
 
 ## Architecture, configuration, and data
 
-`Main.kt` contains Habit data, streak/stage functions, Properties persistence, a custom-painted garden, and Swing UI. Dates use the local calendar. A set prevents duplicate check-ins. Streaks end at today when checked in, otherwise yesterday; a gap before that resets the streak. Total day thresholds 3/7/14/30 advance growth stages without punishing a missed day. The garden paints the first ten habits while the list retains up to 100. Default storage is garden.properties, with same-directory atomic replacement and fallback. Model mutations roll back if persistence fails. Tests check streak boundaries, growth stages, and save/load.
+`Main.kt` contains Habit data, streak/stage functions, Properties persistence, a custom-painted garden, and Swing UI. Dates use the local calendar and the open window refreshes when the day changes. A set prevents duplicate check-ins. Streaks end at today when checked in, otherwise yesterday; a gap before that resets the streak. Total day thresholds 3/7/14/30 advance growth stages without punishing a missed day. The garden shows up to ten plants per bed and the list holds up to 100 habits. Default storage is garden.properties, with same-directory atomic replacement and fallback. Model mutations roll back if persistence fails. Tests check streak boundaries, growth stages, garden beds and save/load.
 
 ## Verification
 
@@ -54,7 +54,7 @@ See [validation record](docs/VALIDATION.md) for observed checks and their limits
 
 ## Limitations and next steps
 
-No historical-date entry UI, reminders, cloud sync, deletion/rename, weekly targets, analytics, or clinical/health claims. Dates follow local system time, so clock/timezone changes can affect streaks. Illustrations show only the first ten habits. Plaintext stores are intended for a single writer. Growth depends on total days rather than consecutive days.
+No historical-date entry UI, reminders, cloud sync, deletion/rename, weekly targets, analytics, or clinical/health claims. Dates follow local system time, so clock/timezone changes can affect streaks. Plaintext stores are intended for a single writer. Growth depends on total days rather than consecutive days.
 
 ## Troubleshooting
 
